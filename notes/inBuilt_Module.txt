@@ -1,0 +1,74 @@
+Most Common Built-in Node.js Modules
+1. fs
+
+File System – used to read/write files.
+
+const fs = require("fs");
+
+2. path
+
+Helps work with file and folder paths.
+
+const path = require("path");
+
+3. http
+
+Used to create web servers.
+
+const http = require("http");
+
+4. https
+
+Used to create secure (SSL) servers.
+
+const https = require("https");
+
+5. os
+
+Gives system information: CPU, RAM, OS type, etc.
+
+const os = require("os");
+
+6. events
+
+EventEmitter class — used for event-based programming.
+
+const EventEmitter = require("events");
+
+7. crypto
+
+Used for encryption, hashing (password hashing), generating tokens.
+
+const crypto = require("crypto");
+
+8. url
+
+To work with URLs and query params.
+
+const url = require("url");
+
+9. util
+
+Utility/helper functions.
+
+const util = require("util");
+
+10. querystring
+
+Used to parse query strings (older method).
+
+const qs = require("querystring");
+
+🔥 Other Built-in Modules
+Module	Purpose
+buffer	To handle binary data
+zlib	Compression (zip/unzip)
+tls	Secure connection layer
+stream	Work with data streams
+cluster	Multi-core process
+readline	Read user input from CLI
+dns	DNS lookup
+child_process	Run system commands
+🎯 One-Line Summary
+
+Built-in modules are modules provided by Node.js itself. No installation required. You import them using require() or import without npm.

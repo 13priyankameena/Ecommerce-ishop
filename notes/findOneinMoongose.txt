@@ -1,0 +1,28 @@
+Correct
+const user = await User.findById("65abc123...");
+
+❌ Incorrect
+const user = await User.findById({ id: "65abc123..." });
+
+🔁 When should you use an object?
+
+If you want to use an object, use findOne:
+
+User.findOne({ _id: id })      // ✅
+User.findOne({ email })       // ✅
+User.findOne({ slug })        // ✅
+
+🧪 Common beginner mistake
+const { id } = req.params;
+
+// ❌
+User.findById({ id });
+
+// ✅
+User.findById(id);
+
+🏁 Summary
+Method	 Input	        Use case
+findById(id)	value	Find by _id
+findOne({ _id: id })	object	Flexible query
+findById({ id })	❌ wrong	Will not work

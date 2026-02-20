@@ -1,0 +1,44 @@
+What is a relationship in Mongoose?
+
+A relationship means connecting one document to another document in MongoDB.
+
+Since MongoDB is NoSQL, it does not use joins like SQL, but Mongoose gives us ways to relate documents.
+
+🧠 Two main ways to create relationships
+1️⃣ Referencing (most common)
+
+Store the ObjectId of another document.
+
+Example: Brand → Products
+Brand schema
+const brandSchema = new mongoose.Schema({
+  name: String
+});
+
+module.exports = mongoose.model("Brand", brandSchema);
+
+Product schema (reference brand)
+const productSchema = new mongoose.Schema({
+  name: String,
+  brand: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Brand"
+  }
+});
+
+module.exports = mongoose.model("Product", productSchema);
+
+
+Fetch related data using populate()
+const products = await Product.find().populate("brand");
+
+
+Result:
+
+{
+  "name": "iPhone",
+  "brand": {
+    "_id": "65abc...",
+    "name": "Apple"
+  }
+}

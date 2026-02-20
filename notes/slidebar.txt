@@ -1,0 +1,39 @@
+What this scrollbar is doing
+1️⃣ Horizontal scrolling
+overflow-x-auto
+
+
+Enables horizontal scrolling
+
+Needed because category cards go beyond screen width on small devices
+
+2️⃣ Scrollbar hidden (visual only)
+scrollbar-hide
+
+
+Hides the scrollbar UI
+
+Scrolling still works by:
+
+Finger swipe (mobile)
+
+Trackpad swipe (laptop)
+
+Makes UI look clean & modern
+
+⚠️ This works only if you added the scrollbar-hide CSS or plugin.
+
+3️⃣ Smooth card snapping
+snap-x snap-mandatory
+
+
+snap-x → snapping works horizontally
+
+snap-mandatory → scroll stops exactly on each card
+
+Each card has:
+
+snap-start
+
+
+So cards align perfectly when scrolling ends.

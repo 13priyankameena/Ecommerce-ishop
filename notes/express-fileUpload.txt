@@ -1,0 +1,76 @@
+Express File Uploader (Using Multer)
+
+Multer is a middleware that handles:
+
+✔ Image upload
+✔ File upload
+✔ Multiple files
+✔ Save to folder
+✔ Access file info in backend
+
+# With NPM
+npm i express-fileupload
+
+CategoryRouter.post("/create", 
+    fileUpload({createParentPath:true}), createData);
+
+What this line does
+1. fileUpload({ createParentPath: true })
+
+This is middleware from express-fileupload.
+It enables Express to receive uploaded files (images, videos, PDFs).
+
+createParentPath: true means:
+
+If the destination folder does NOT exist, express-fileupload will auto-create it.
+
+fileUpload({ createParentPath: true }) → allows file uploads & auto-creates folder.
+
+Files come inside req.files
+
+Controller handles saving and database work.
+
+
+What file.mv() does?
+
+file.mv() is a function from express-fileupload.
+
+It is used to move (save) the uploaded file to a folder on your server.
+
+Why we use this?
+
+Because express-fileupload does NOT auto-save files.
+You must manually tell it where to store the file.
+
+This function:
+
+creates the file
+
+writes file data
+
+saves file to folder
+
+handles errors
+
+
+
+file.mv() Syntax
+file.mv(destination, callback)
+
+✔ destination (string)
+
+Where you want to save the file.
+
+Example:
+
+"./uploads/" + file.name
+
+✔ callback (function)
+
+Runs after file saving is done.
+
+Receives 1 argument:
+
+error → if something goes wrong
+
+null → if everything is OK

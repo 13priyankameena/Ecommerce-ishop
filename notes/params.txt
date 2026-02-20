@@ -1,0 +1,53 @@
+App Router (Next.js 13+) – Page / Layout
+
+If you are in:
+
+app/color/[id]/page.jsx
+
+
+You do NOT import params.
+
+You get it automatically 👇
+
+export default function Page({ params }) {
+  const { id } = params;
+  return <div>{id}</div>;
+}
+
+
+📌 params is auto-injected by Next.js.
+
+✅ When you DO need to import something
+2️⃣ Client Component → use useParams()
+
+If you are in a "use client" component and need route params:
+
+"use client";
+import { useParams } from "next/navigation";
+
+export default function MyComponent() {
+  const params = useParams();
+  const id = params.id;
+
+  return <div>{id}</div>;
+}
+
+
+👉 Here you must import useParams.
+
+
+
+Example from YOUR Project
+Server Page
+export default async function ColorPage({ params }) {
+  const { id } = params;
+}
+
+
+
+Client Button
+"use client";
+import { useParams } from "next/navigation";
+
+const params = useParams();
+console.log(params.id);

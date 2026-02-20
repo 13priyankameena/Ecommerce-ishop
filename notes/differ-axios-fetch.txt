@@ -1,0 +1,50 @@
+/Sign Up API  using fetch
+
+export const SIGNUP_API = async (username, email, password) => {
+    try {
+        const response = await fetch(`${BASE_URL}usersDB/signups/create`,
+            {
+                method: 'POST',
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username, email, password }),
+            });
+        return await response.json();
+    }
+    catch (error) {
+        console.error("Error during signup:", error);
+        throw error;
+    }
+
+}
+
+-------------------------------------------------------------------------
+
+//Signup using using axios
+
+import axios from "axios";
+
+export const SIGNUP_API = async (username, email, password) => {
+  try {
+    const response = await axios.post(
+      `${BASE_URL}usersDB/signups/create`,
+      {
+        username,
+        email,
+        password,
+      },
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
+    );
+
+    return response.data;
+  } catch (error) {
+    console.error("Error during signup:", error);
+    throw error;
+  }
+};
+
+
+

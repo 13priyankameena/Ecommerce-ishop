@@ -1,0 +1,81 @@
+| Middleware Type   | Purpose                 |
+| ----------------- | ----------------------- |
+| Application-level | Runs on whole app       |
+| Router-level      | Runs on specific routes |
+| Built-in          | Provided by Express     |
+| Third-party       | Installed packages      |
+| Error-handling    | Handles errors          |
+| Custom            | Created by you          |
+
+
+Middleware Type (Simple Explanation)
+
+In JavaScript/Node.js (especially in Express), middleware is simply a function that runs between the request and the response.
+
+✔️ Type of Middleware in Express
+
+Here are the main types:
+
+1. Application-level Middleware
+
+Applied on the app (global).
+
+Runs for every request (or specific routes).
+
+app.use((req, res, next) => {
+  console.log("Application middleware");
+  next();
+});
+
+2. Router-level Middleware
+
+Applied only on specific routes using express.Router().
+
+const router = express.Router();
+
+router.use((req, res, next) => {
+  console.log("Router middleware");
+  next();
+});
+
+3. Built-in Middleware
+
+Express provides some built-in middleware like:
+
+express.json()
+
+express.urlencoded()
+
+express.static()
+
+Example:
+
+app.use(express.json());
+
+4. Third-party Middleware
+
+Installed from npm.
+
+Example: cors, morgan, cookie-parser
+
+const morgan = require("morgan");
+app.use(morgan("dev"));
+
+5. Error-handling Middleware
+
+Used to catch errors (has 4 parameters).
+
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).send("Something broke!");
+});
+
+6. Custom Middleware
+
+You create your own logic.
+
+function myMiddleware(req, res, next) {
+  console.log("Hello from custom middleware");
+  next();
+}
+app.use(myMiddleware);

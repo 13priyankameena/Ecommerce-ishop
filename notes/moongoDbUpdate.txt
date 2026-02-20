@@ -1,0 +1,67 @@
+What does $set mean?
+await CategoryModel.findByIdAndUpdate(id, { $set: update });
+
+
+Here:
+
+$set → replaces only the fields you provide, without touching other fields.
+
+update is an object containing new values.
+
+🔍 Example
+
+Suppose your category document is:
+
+{
+  "_id": "123",
+  "name": "Electronics",
+  "slug": "electronics",
+  "image": "old.jpg"
+}
+
+
+And update is:
+
+{ name: "Mobile", slug: "mobile" }
+
+
+Then:
+
+$set: { name: "Mobile", slug: "mobile" }
+
+
+will update ONLY name and slug.
+
+Result:
+
+{
+  "_id": "123",
+  "name": "Mobile",
+  "slug": "mobile",
+  "image": "old.jpg"   // untouched
+}
+
+⭐ Why is $set used?
+
+Because it is safe, and it does not delete other fields.
+
+If you write:
+
+findByIdAndUpdate(id, update)
+
+
+MongoDB may overwrite entire fields or behave unpredictably.
+
+🟢 Simple Meaning (Hindi)
+
+$set ka matlab hota hai:
+"Sirf yeh fields update karo, baaki kuch mat chhedo".
+
+🧠 Other MongoDB update operators (for your knowledge)
+Operator	Meaning
+$set	Update specific fields
+$unset	Remove a field
+$push	Push in array
+$pull	Remove from array
+$inc	Increase numeric value
+$addToSet  Add unique item to array

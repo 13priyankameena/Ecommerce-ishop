@@ -1,0 +1,26 @@
+❌ What usePathname does NOT give
+
+❌ Query params (?id=1)
+
+❌ Route params ([id])
+
+For those, use:
+
+useSearchParams() → query string
+
+useParams() → dynamic params
+
+🔁 Comparison
+Hook    	Use
+
+usePathname	Current path
+useParams	Dynamic route params
+useSearchParams	Query params
+
+🧠 Easy memory trick
+
+Path → usePathname
+
+Params → useParams
+
+Search (? ) → useSearchParams

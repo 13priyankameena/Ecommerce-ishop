@@ -1,0 +1,125 @@
+Server Components (Default)
+What are they?
+
+Run on the server
+
+Sent to browser as HTML
+
+No JavaScript sent to client
+
+👉 By default, all components are Server Components in Next.js.
+
+Example (Server Component)
+// app/page.tsx
+export default function Page() {
+  return <h1>Server Component</h1>
+}
+
+What you CAN do
+
+✅ Fetch data directly
+✅ Use database / backend
+✅ Use async / await
+
+export default async function Page() {
+  const res = await fetch("https://api.example.com/users")
+  const data = await res.json()
+
+  return <pre>{JSON.stringify(data, null, 2)}</pre>
+}
+
+What you CANNOT do ❌
+
+❌ useState
+❌ useEffect
+❌ onClick, onChange
+❌ Browser APIs (window, localStorage)
+
+🟢 Client Components
+What are they?
+
+Run in the browser
+
+JavaScript is sent to client
+
+Used for interaction
+
+To make a component client-side, add:
+
+"use client"
+
+Example (Client Component)
+"use client"
+import { useState } from "react"
+
+export default function Counter() {
+  const [count, setCount] = useState(0)
+
+  return (
+    <>
+      <p>{count}</p>
+      <button onClick={() => setCount(count + 1)}>
+        Click
+      </button>
+    </>
+  )
+}
+
+What you CAN do
+
+✅ useState, useEffect
+✅ Click events
+✅ Form handling
+✅ Browser APIs
+
+What you CANNOT do ❌
+
+❌ Direct DB access
+❌ Secure secrets
+
+🔁 Server + Client together (Most common)
+Server Component
+// app/page.tsx
+import Counter from "./Counter"
+
+export default function Page() {
+  return (
+    <>
+      <h1>Home</h1>
+      <Counter />
+    </>
+  )
+}
+
+Client Component
+// app/Counter.tsx
+"use client"
+import { useState } from "react"
+
+export default function Counter() {
+  const [count, setCount] = useState(0)
+  return <button onClick={() => setCount(count + 1)}>{count}</button>
+}
+
+
+👉 Rule:
+Server Component can import Client Component
+Client Component cannot import Server Component
+
+🧠 Simple difference table
+Feature	Server	Client
+Runs where?	Server	Browser
+Default?	Yes	No
+Hooks	❌	✅
+Events	❌	✅
+SEO	⭐⭐⭐⭐	⭐⭐
+Performance	Fast	Slower
+🔑 Easy rule to remember
+
+Data + SEO → Server Component
+
+Click + Form + State → Client Component
+
+If you want, I can explain this with a real project example or interview questions 😊
+
+Do you like this personality?

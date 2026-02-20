@@ -1,0 +1,54 @@
+The FormData() constructor in JavaScript creates a FormData object,
+which is a way to programmatically construct a set of key/value pairs representing form fields and their values, 
+suitable for sending via methods like fetch() or XMLHttpRequest. 
+
+
+FormData is the official built-in JavaScript class name.
+
+You cannot rename it.
+You must create it like this:
+
+const formData = new FormData();
+
+What is FormData?
+
+FormData is a built-in JavaScript object used to send data to the backend in the same format as an HTML form (multipart/form-data).
+
+You use it when you want to upload:
+
+✔ Images
+✔ Files
+✔ Text inputs
+✔ JSON data
+✔ Any form field
+
+What does new FormData() create?
+
+It creates a special container (a data package) that holds key–value pairs.
+
+You add data inside it using:
+
+formData.append("key", value)
+
+Why is FormData used?
+
+Because normal JSON cannot upload files.
+
+FormData is designed for sending files + text together.
+
+
+
+What exactly does it create in backend?
+
+When the backend receives FormData, it gets:
+
+Content-Type: multipart/form-data
+
+
+Inside it:
+
+each field as a key–value pair
+
+each uploaded image/file as a binary file
+
+Backend frameworks like Express + Multer, NestJS, Django, Laravel, Spring Boot can read it easily.

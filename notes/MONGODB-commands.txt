@@ -1,0 +1,99 @@
+1️⃣ MongoDB Start / Show
+mongosh
+
+
+👉 MongoDB shell start करता है
+
+show dbs
+
+
+👉 सभी databases दिखाता है
+
+use mydb
+
+
+👉 database create / switch करता है
+
+db
+
+
+👉 current database दिखाता है
+
+🔹 2️⃣ Collection Commands
+show collections
+
+
+👉 current DB की collections दिखाता है
+
+db.createCollection("users")
+
+
+👉 नई collection बनाता है
+
+db.users.drop()
+
+
+👉 collection delete करता है
+
+🔹 3️⃣ Insert Commands
+Insert One
+db.users.insertOne({ name: "Priyanka", age: 28 })
+
+Insert Many
+db.users.insertMany([
+  { name: "A", age: 25 },
+  { name: "B", age: 30 }
+])
+
+🔹 4️⃣ Read (Find) Commands
+db.users.find()
+
+
+👉 सारे documents
+
+db.users.find({ age: 28 })
+
+
+👉 condition के साथ
+
+db.users.findOne({ name: "Priyanka" })
+
+db.users.find().pretty()
+
+
+👉 readable format
+
+🔹 5️⃣ Update Commands
+Update One
+db.users.updateOne(
+  { name: "Priyanka" },
+  { $set: { age: 29 } }
+)
+
+Update Many
+db.users.updateMany(
+  { age: { $gt: 25 } },
+  { $set: { status: true } }
+)
+
+🔹 6️⃣ Delete Commands
+db.users.deleteOne({ name: "A" })
+
+db.users.deleteMany({ age: { $lt: 20 } })
+
+🔹 7️⃣ Important Operators
+Operator	Meaning
+$gt	greater than
+$lt	less than
+$gte	≥
+$lte	≤
+$in	list में
+$set	update value
+🔹 8️⃣ Count & Sort
+db.users.countDocuments()
+
+db.users.find().sort({ age: -1 })
+
+🗣️ Interview Short Answer:
+
+“MongoDB commands are used to create databases and collections, insert, read, update, and delete documents using the MongoDB shell.”

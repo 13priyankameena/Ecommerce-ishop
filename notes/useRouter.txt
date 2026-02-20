@@ -1,0 +1,92 @@
+1. useRouter() — What it is?
+
+useRouter is a Next.js hook used to:
+
+Navigate between pages
+
+Refresh the current page
+
+Replace URL
+
+Go back
+
+And more…
+
+You import it like this (App Router):
+
+"use client";
+import { useRouter } from "next/navigation";
+
+🚀 2. router.refresh() — What it does?
+
+router.refresh() reloads the current page’s server components WITHOUT doing a full browser reload.
+
+✔ Meaning:
+
+It calls your server-side functions again (like getCategories())
+
+It updates the UI with fresh data
+
+It doesn't lose your state like full page reload
+
+✔ When used?
+
+After create, update, delete
+
+After status toggle
+
+After form submission
+
+✅ Example: Delete category then refresh data
+"use client";
+import { useRouter } from "next/navigation";
+
+export default function DeleteBtn({ id }) {
+  const router = useRouter();
+
+  const handleDelete = async () => {
+    const res = await axios.delete(`/category/${id}`);
+
+    if (res.data.success) {
+      alert("Deleted!");
+      router.refresh(); // 🔄 refresh page data
+    }
+  };
+
+  return (
+    <button onClick={handleDelete} className="text-red-500">
+      Delete
+    </button>
+  );
+}
+
+🚀 3. Why router.refresh() is useful?
+Before (old Next.js):
+
+You needed:
+
+useState
+
+useEffect
+
+manual re-fetching
+
+Now:
+
+Just call:
+
+router.refresh();
+
+
+and server components fetch fresh data automatically.
+
+🚀 4. When NOT to use router.refresh()
+
+Not needed for client-only UI updates
+
+Avoid unnecessary refreshes (only after API calls)
+
+⭐ Summary
+Hook / Method	Purpose
+useRouter()	Navigation + refreshing
+router.refresh()	Refresh server components without full page reload
